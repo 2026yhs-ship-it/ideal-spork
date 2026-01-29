@@ -1,0 +1,58 @@
+---
+description: shadcn/ui 컴포넌트 사용 규칙 및 가이드
+alwaysApply: true
+---
+
+# shadcn/ui 컴포넌트 규칙
+
+## 컴포넌트 추가 방법
+
+새로운 shadcn/ui 컴포넌트를 추가할 때는 **반드시 터미널 명령어**를 사용하세요.
+
+```bash
+npx shadcn@latest add [component-name]
+```
+
+### 예시
+
+```bash
+# 버튼 컴포넌트 추가
+npx shadcn@latest add button
+
+# 카드 컴포넌트 추가
+npx shadcn@latest add card
+
+# 여러 컴포넌트 동시 추가
+npx shadcn@latest add button card dialog
+```
+
+## 디자인 원칙
+
+1. **shadcn/ui 우선 사용**: UI 컴포넌트가 필요할 때는 shadcn/ui 컴포넌트를 적극 활용
+2. **커스터마이징**: 필요에 따라 `@/components/ui` 내 컴포넌트를 수정하여 사용
+3. **일관성 유지**: new-york 스타일 가이드를 따름
+
+## 컴포넌트 사용
+
+```typescript
+// ✅ GOOD - shadcn/ui 컴포넌트 import
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+
+// ✅ GOOD - 컴포넌트 사용
+<Button variant="default">클릭</Button>
+<Button variant="outline">취소</Button>
+```
+
+## 현재 프로젝트 설정
+
+- **스타일**: new-york
+- **아이콘**: lucide
+- **CSS 변수**: 활성화
+- **Tailwind 베이스 컬러**: neutral
+
+## 주의사항
+
+- 컴포넌트를 수동으로 복사/붙여넣기 하지 말 것
+- 항상 공식 CLI를 통해 추가
+- `components.json` 설정과 일관성 유지
